@@ -118,55 +118,7 @@ footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
 .btn-row button,.btn-row a{flex:1;text-align:center;text-decoration:none}
 
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.wrap{padding:25px 15px 45px}.top{align-items:flex-start;flex-wrap:wrap}.hero{padding:23px}.hero-icon{font-size:38px}.hero h2{font-size:20px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.add-btn{width:100%}.grid{grid-template-columns:1fr}h1{font-size:24px}.clock-box{bottom:14px;left:14px;padding:8px 12px;font-size:13px}.clock-box .time{font-size:16px}.device-item{flex-direction:column;align-items:stretch}.device-actions{justify-content:flex-end}}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<style id="iridescent-theme">
-/* ===== Iridescent theme: overrides the base styles above. Delete this block to revert. ===== */
-:root{--bg:#f6f8f9;--surface:#fff;--ink:#111114;--muted:#666a73;--line:#dfe2e7;--accent:#1f3fb8;--accent2:#3566e8;--navy:#0b0650;--cyan:#35cdf2;--shadow:0 18px 50px rgba(20,24,60,.08);
---font:"Inter","Heebo",system-ui,"Segoe UI",Arial,sans-serif;
---grad-ink:radial-gradient(ellipse 18% 90% at 22% 60%,#3566e8,transparent 70%),radial-gradient(ellipse 14% 80% at 68% 30%,#1f3fb8,transparent 70%),radial-gradient(ellipse 12% 90% at 94% 70%,#4a1248,transparent 70%),linear-gradient(100deg,#0b0650,#1f3fb8 45%,#0b0650 75%,#10042e)}
-body{background:var(--bg);font-family:var(--font);-webkit-font-smoothing:antialiased}
-button,input,select{font-family:var(--font)}
-h1{font-size:clamp(28px,4.5vw,44px);font-weight:300;line-height:1.15}
-h1 strong{font-weight:700;color:var(--navy);background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.logo{border-radius:50%;background:conic-gradient(from 200deg,#35cdf2,#1f3fb8,#8fe8fb,#35cdf2);box-shadow:0 8px 20px #35cdf24d}
-.count,.lock-badge,.device-badge{background:#e8eefc;color:var(--accent)}
-.icon-btn{color:var(--navy)}.icon-btn.lock-now{color:var(--danger)}
-.icon-btn:hover,.card:hover{border-color:#9db0ee}
-
-/* buttons */
-.add-btn,.lock-btn.primary,.save{background:var(--grad-ink);color:#fff;border-radius:999px}
-.add-btn:hover,.lock-btn.primary:hover:not(:disabled){background:var(--grad-ink);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,63,184,.35)}
-.lock-btn,.modal-actions button,.cancel{border-radius:999px}
-button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-
-/* hero: shader-style surface */
-.hero{isolation:isolate;color:var(--ink);min-height:260px;align-items:flex-end;border-radius:36px;
-background:radial-gradient(circle at 0 15%,#f5b25c,transparent 32%),radial-gradient(circle at 5% 70%,#ee6a5b,transparent 35%),radial-gradient(circle at 40% 40%,#e6d3ea,transparent 55%),linear-gradient(225deg,#d8edf4,#bfe8f1 55%,#e9eef8)}
-.hero:before{content:"";position:absolute;inset:-20%;z-index:-1;background:repeating-radial-gradient(circle at 110% 110%,transparent 0 30px,rgba(255,255,255,.85) 34px,rgba(92,140,255,.28) 37px,rgba(255,110,120,.22) 39px,transparent 44px 62px);animation:drift 14s ease-in-out infinite alternate}
-.hero:after{inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%) 100% 0/250% 100%;animation:sheen 9s ease-in-out infinite alternate}
-.hero h2{font-size:clamp(22px,3.5vw,34px);font-weight:400}
-.hero p{color:#2c3140;font-size:15px}
-@keyframes drift{to{transform:translate3d(-3%,-3%,0) scale(1.05)}}
-@keyframes sheen{to{background-position:0 0}}
-
-/* inputs, cards, dialogs */
-.search input{border-radius:999px}
-.search input:focus,.field input:focus,.field select:focus,.lock-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(53,102,232,.18)}
-.card{border-radius:28px;padding:22px;border-color:transparent;box-shadow:var(--shadow)}
-.grid .card:nth-child(3n+2){background:#ebebed;box-shadow:none}
-.grid .card:nth-child(3n){background:transparent;border-color:#c8cbd0;box-shadow:none}
-.favicon{border-radius:50%;background:var(--grad-ink);color:#fff}
-.empty,.modal,.lock-card{border-radius:36px}
-.security-note{background:#eef2fd;border-color:#d5defa;color:#26337a}
-
-/* lock screen and clock */
-#lockScreen{background:radial-gradient(circle at 15% 20%,rgba(53,205,242,.35),transparent 40%),radial-gradient(circle at 85% 80%,rgba(238,106,91,.3),transparent 40%),linear-gradient(145deg,#06032e,#0b0650 50%,#1f3fb8)}
-.clock-box{background:var(--grad-ink);border-radius:20px}
-
-@media(max-width:580px){.hero{min-height:210px;border-radius:28px}}
-@media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none}}
+@media(max-width:580px){.wrap{padding:25px 15px 45px}.top{align-items:flex-start}.hero{padding:23px}.hero-icon{font-size:38px}.hero h2{font-size:20px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.add-btn{width:100%}.grid{grid-template-columns:1fr}h1{font-size:24px}.clock-box{bottom:14px;left:14px;padding:8px 12px;font-size:13px}.clock-box .time{font-size:16px}}
 </style>
 </head>
 <body>
@@ -200,12 +152,8 @@ background:radial-gradient(circle at 0 15%,#f5b25c,transparent 32%),radial-gradi
 
 <main class="wrap" id="mainContent" style="display:none">
   <header class="top">
-    <div class="brand"><div class="logo">↗</div><div><h1>הקישורים <strong>שלי</strong></h1><div class="sub">כל האתרים החשובים שלך, במקום אחד</div></div></div>
-    <div class="top-actions">
-      <div class="count" id="count">טוען...</div>
-      <button class="icon-btn" id="openSecurityBtn" type="button">🔐 מכשירים ואבטחה</button>
-      <button class="icon-btn lock-now" id="logoutBtn" type="button">🔒 נעל</button>
-    </div>
+    <div class="brand"><div class="logo">↗</div><div><h1>הקישורים שלי</h1><div class="sub">כל האתרים החשובים שלך, במקום אחד</div></div></div>
+    <div class="count" id="count">טוען...</div>
   </header>
   <section class="hero">
     <div><h2>מרכז הקישורים האישי שלך</h2><p>הקישורים נטענים מקובץ <b>links.json</b> ב-GitHub.<br>לעדכון – ערוך את הקובץ ב-GitHub והעלה אותו.</p></div>
