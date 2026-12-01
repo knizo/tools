@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>קישורים שלי</title>
+<title>קישורים שלי </title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" async></script>
 <style>
 :root{--bg:#f4f6fb;--surface:#fff;--ink:#182235;--muted:#778198;--line:#e8ecf3;--accent:#6258e8;--accent2:#8b7cf6;--danger:#e05262;--shadow:0 18px 50px rgba(30,42,75,.08)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#e8e9ff 0,transparent 28%),var(--bg);font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
@@ -22,7 +23,7 @@ button{border:0;cursor:pointer;font-weight:700;font-size:14px;transition:.18s}.a
 .card-desc{font-size:13px;color:#68738a;line-height:1.55;min-height:20px;margin:0;overflow-wrap:anywhere}
 .empty{grid-column:1/-1;text-align:center;padding:55px 20px;background:#fff;border:1px dashed #d9deea;border-radius:20px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:17px;margin:10px 0 6px}
 .modal-backdrop{position:fixed;inset:0;background:#12182b80;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:#fff;border-radius:22px;padding:25px;box-shadow:0 25px 80px #10162c55}.modal h2{margin:0 0 7px;font-size:21px}.modal p{margin:0 0 20px;color:var(--muted);font-size:13px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;outline:none}.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1;padding:13px;border-radius:12px}.save{background:var(--accent);color:white}.cancel{background:#f1f3f8;color:#59647a}
-.toast{position:fixed;bottom:24px;left:24px;background:#202943;color:#fff;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}
+.toast{position:fixed;bottom:24px;left:24px;background:#202943;color:#fff;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:250}.toast.show{opacity:1;transform:translateY(0)}
 footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
 
 .clock-box{position:fixed;bottom:22px;left:22px;background:#1e2438;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:20;direction:ltr;text-align:center;line-height:1.45;min-width:130px}
@@ -36,22 +37,88 @@ footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
 }
 #lockScreen.hidden{display:none}
 .lock-card{
-  background:#fff;border-radius:24px;padding:36px 32px;max-width:400px;width:100%;
+  background:#fff;border-radius:24px;padding:34px 30px;max-width:420px;width:100%;
   text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35);
 }
-.lock-card h2{margin:0 0 8px;font-size:22px;color:#182235}
-.lock-card p{margin:0 0 24px;color:#778198;font-size:14px;line-height:1.5}
-.lock-btn{
-  width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:15px;margin-bottom:12px;
+.lock-badge{
+  display:inline-flex;align-items:center;gap:6px;background:#eeedff;color:var(--accent);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px;
 }
-.lock-btn.primary{background:var(--accent);color:#fff}
+.lock-card h2{margin:0 0 8px;font-size:22px;color:#182235}
+.lock-card p{margin:0 0 20px;color:#778198;font-size:14px;line-height:1.55}
+.lock-input{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:14px;outline:none;margin-bottom:12px;text-align:right;transition:.2s;
+}
+.lock-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6258e81a}
+.lock-btn{
+  width:100%;padding:14px;border-radius:12px;font-weight:700;font-size:15px;margin-bottom:10px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.lock-btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px #6258e833}
+.lock-btn.primary:hover:not(:disabled){background:#5046d4;transform:translateY(-1px)}
 .lock-btn.secondary{background:#f1f3f8;color:#333}
+.lock-btn.secondary:hover:not(:disabled){background:#e6e9f2}
 .lock-btn:disabled{opacity:0.6;cursor:not-allowed}
-.status-msg{font-size:13px;color:#666;margin-top:8px;min-height:20px}
-.logout-btn{position:fixed;top:18px;left:18px;background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:10px;font-size:13px;z-index:30;display:none}
+.status-msg{font-size:13px;color:#666;margin-top:10px;min-height:20px;line-height:1.5}
+.status-msg.error{color:var(--danger);font-weight:600}
+.status-msg.success{color:#15803d;font-weight:600}
+.status-msg.info{color:var(--accent);font-weight:600}
+.lock-hint{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:#8c95a8;line-height:1.5}
+
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.icon-btn{
+  background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 14px;
+  border-radius:30px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+}
+.icon-btn:hover{border-color:#d4d0ff;background:#fafaff}
+.icon-btn.lock-now{color:var(--danger);border-color:#f4d4d8}
+.icon-btn.lock-now:hover{background:#fff5f6}
+
+.modal-backdrop{z-index:150}
+.modal.modal-lg{width:min(560px,100%);max-height:90vh;overflow-y:auto}
+.section-title{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.device-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.device-item{
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fafbfe;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.device-info{min-width:0;flex:1}
+.device-name{font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.device-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#eeedff;color:var(--accent);font-weight:700}
+.device-badge.legacy{background:#fff3cd;color:#946200}
+.device-meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.device-actions{display:flex;gap:6px;flex-shrink:0}
+.mini-btn{padding:7px 10px;border-radius:9px;font-size:12px;background:#eef0f6;color:var(--ink)}
+.mini-btn:hover{background:#e2e5ef}
+.mini-btn.danger{background:#feecee;color:var(--danger)}
+.mini-btn.danger:hover{background:#fcd9dd}
+.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;outline:none;background:#fff}
+.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6258e81a}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.security-note{background:#f5f4ff;border:1px solid #e1deff;border-radius:12px;padding:11px 13px;font-size:12px;color:#4a448a;line-height:1.55;margin-top:14px}
+.mfa-code-input{text-align:center;font-size:20px;font-weight:700;letter-spacing:4px;direction:ltr}
+.mfa-timer{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.mfa-progress{height:4px;background:#eceef6;border-radius:999px;overflow:hidden;margin:-6px 0 14px}
+.mfa-progress-bar{height:100%;background:var(--accent);width:100%;transition:width .35s linear}
+.totp-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafbfe}
+.totp-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.totp-status{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700;background:#eef0f6;color:#556075}
+.totp-status.active{background:#e7f8ee;color:#15803d}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.qr-wrap svg{display:block;width:168px;height:168px}
+.secret-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.secret-code{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:monospace;font-size:13px;direction:ltr;text-align:center;word-break:break-all;color:var(--ink)}
+.backup-panel{background:#fff8e6;border:1px solid #f3d88b;border-radius:12px;padding:12px;margin-top:12px}
+.backup-panel h4{margin:0 0 6px;font-size:13px;color:#7a5200}
+.backup-panel p{margin:0 0 10px;font-size:12px;color:#7a5200}
+.backup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.backup-code{background:#fff;border:1px solid #eed284;border-radius:8px;padding:7px;font-family:monospace;font-size:13px;font-weight:700;text-align:center;direction:ltr;color:#3d2c00}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn-row button,.btn-row a{flex:1;text-align:center;text-decoration:none}
 
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.wrap{padding:25px 15px 45px}.top{align-items:flex-start}.hero{padding:23px}.hero-icon{font-size:38px}.hero h2{font-size:20px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.add-btn{width:100%}.grid{grid-template-columns:1fr}h1{font-size:24px}.clock-box{bottom:14px;left:14px;padding:8px 12px;font-size:13px}.clock-box .time{font-size:16px}}
+@media(max-width:580px){.wrap{padding:25px 15px 45px}.top{align-items:flex-start;flex-wrap:wrap}.hero{padding:23px}.hero-icon{font-size:38px}.hero h2{font-size:20px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.add-btn{width:100%}.grid{grid-template-columns:1fr}h1{font-size:24px}.clock-box{bottom:14px;left:14px;padding:8px 12px;font-size:13px}.clock-box .time{font-size:16px}.device-item{flex-direction:column;align-items:stretch}.device-actions{justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -59,22 +126,38 @@ footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
 <!-- מסך נעילה -->
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>🔐 כניסה עם Passkey</h2>
-    <p>רק מכשירים רשומים יכולים להיכנס לאתר</p>
-    
+    <div class="lock-badge" id="lockBadge">🛡️ אימות Passkey</div>
+    <h2 id="lockTitle">🔐 כניסה מאובטחת</h2>
+    <p id="lockSubtitle">רק מכשירים רשומים ומאומתים יכולים לפתוח את הדף</p>
+
+    <div id="setupFields" style="display:none">
+      <input class="lock-input" id="firstDeviceName" maxlength="40" placeholder="שם למכשיר הראשון (למשל: המחשב שלי)">
+    </div>
+
+    <div id="mfaFields" style="display:none">
+      <input class="lock-input mfa-code-input" id="mfaCodeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="000000">
+      <div class="mfa-timer">תוקף הקוד הנוכחי: <b id="mfaCountdown">30</b> שניות</div>
+      <div class="mfa-progress"><div class="mfa-progress-bar" id="mfaProgressBar"></div></div>
+      <button class="lock-btn primary" id="verifyMfaBtn" type="button">אמת וכנס</button>
+      <button class="lock-btn secondary" id="cancelMfaBtn" type="button">חזור ל-Passkey</button>
+    </div>
+
     <button class="lock-btn primary" id="loginPasskey">התחבר עם Passkey</button>
-    <button class="lock-btn secondary" id="registerPasskey">רשום מכשיר חדש</button>
-    
-    <div class="status-msg" id="statusMsg"></div>
+    <button class="lock-btn primary" id="registerFirstPasskey" style="display:none">רשום מכשיר ראשון</button>
+
+    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+    <div class="lock-hint" id="lockHint">הגישה נשמרת לטאב הנוכחי בלבד וננעלת אוטומטית בחוסר פעילות.</div>
   </div>
 </div>
-
-<button class="logout-btn" id="logoutBtn">התנתק</button>
 
 <main class="wrap" id="mainContent" style="display:none">
   <header class="top">
     <div class="brand"><div class="logo">↗</div><div><h1>הקישורים שלי</h1><div class="sub">כל האתרים החשובים שלך, במקום אחד</div></div></div>
-    <div class="count" id="count">טוען...</div>
+    <div class="top-actions">
+      <div class="count" id="count">טוען...</div>
+      <button class="icon-btn" id="openSecurityBtn" type="button">🔐 מכשירים ואבטחה</button>
+      <button class="icon-btn lock-now" id="logoutBtn" type="button">🔒 נעל</button>
+    </div>
   </header>
   <section class="hero">
     <div><h2>מרכז הקישורים האישי שלך</h2><p>הקישורים נטענים מקובץ <b>links.json</b> ב-GitHub.<br>לעדכון – ערוך את הקובץ ב-GitHub והעלה אותו.</p></div>
@@ -102,161 +185,1398 @@ footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
     <div class="modal-actions"><button class="save" type="submit">שמור קישור</button><button class="cancel" type="button" id="closeModal">ביטול</button></div>
   </form>
 </div>
+
+<div class="modal-backdrop" id="securityBackdrop">
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+    <h2 id="securityModalTitle">🔐 ניהול מכשירים ואבטחה</h2>
+    <p>המפתחות הציבוריים נשמרים מקומית ומאומתים קריפטוגרפית בכל כניסה.</p>
+
+    <div id="legacyUpgradeBanner" class="security-note" style="display:none;background:#fff8e6;border-color:#f3d88b;color:#7a5200;margin-top:0;margin-bottom:14px">
+      זוהו מכשירים מהגרסה הקודמת ללא מפתח ציבורי. מומלץ לרשום מכשיר חדש למטה ולאחר מכן למחוק את המכשיר הישן.
+    </div>
+
+    <div class="section-title">
+      <span>מכשירים רשומים</span>
+      <span class="device-badge" id="devicesCountBadge">0 מכשירים</span>
+    </div>
+    <div class="device-list" id="deviceList"></div>
+
+    <div class="divider"></div>
+
+    <form id="addDeviceForm">
+      <div class="section-title" style="margin-top:0"><span>הוספת מכשיר / Passkey חדש</span></div>
+      <div class="field">
+        <label for="newDeviceName">שם המכשיר</label>
+        <input id="newDeviceName" maxlength="40" placeholder="לדוגמה: מחשב עבודה / אייפון">
+      </div>
+      <div class="field">
+        <label for="authAttachment">סוג אמצעי האימות</label>
+        <select id="authAttachment">
+          <option value="any">אוטומטי (מכשיר זה, טלפון ב-QR או מפתח אבטחה)</option>
+          <option value="platform">מכשיר זה בלבד (טביעת אצבע / זיהוי פנים / PIN)</option>
+          <option value="cross-platform">מכשיר נייד (QR) או מפתח אבטחה חיצוני</option>
+        </select>
+      </div>
+      <button class="lock-btn primary" type="submit" id="addDeviceSubmit">＋ רשום מכשיר נוסף</button>
+    </form>
+
+    <div class="divider"></div>
+
+    <div class="section-title" style="margin-top:0">
+      <span>אימות דו-שלבי (MFA — קוד מתחלף)</span>
+      <span class="totp-status" id="totpStatusBadge">כבוי</span>
+    </div>
+    <div class="totp-box" id="totpSettingsBox">
+      <div id="totpInactiveView">
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
+          הוסף שכבת אבטחה שנייה עם קוד מתחלף בן 6 ספרות כל 30 שניות (תואם Google Authenticator, Microsoft Authenticator, Apple Passwords ו-Authy).
+        </p>
+        <button class="lock-btn primary" type="button" id="startTotpSetupBtn" style="margin-bottom:0">🔢 הגדר אימות דו-שלבי (TOTP)</button>
+      </div>
+
+      <div id="totpSetupView" style="display:none">
+        <div style="font-size:13px;font-weight:700;margin-bottom:6px">1. סרוק את ה-QR או הזן את המפתח באפליקציית האימות:</div>
+        <div class="qr-wrap" id="totpQrWrap"></div>
+        <div class="secret-row">
+          <div class="secret-code" id="totpSecretText"></div>
+          <button class="mini-btn" type="button" id="copyTotpSecretBtn">העתק מפתח</button>
+        </div>
+        <div class="btn-row" style="margin-bottom:12px">
+          <a class="mini-btn" id="openOtpAuthLink" href="#">פתח באפליקציית אימות</a>
+          <button class="mini-btn" type="button" id="copyOtpAuthBtn">העתק קישור otpauth</button>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label for="totpConfirmCode">2. הזן קוד בן 6 ספרות שמוצג באפליקציה לאישור:</label>
+          <input class="mfa-code-input" id="totpConfirmCode" inputmode="numeric" maxlength="6" placeholder="000000" style="font-size:16px;letter-spacing:3px">
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="save" type="button" id="confirmTotpSetupBtn" style="padding:11px;border-radius:10px;color:#fff">אמת והפעל MFA</button>
+          <button class="cancel" type="button" id="cancelTotpSetupBtn" style="padding:11px;border-radius:10px">ביטול</button>
+        </div>
+      </div>
+
+      <div id="totpActiveView" style="display:none">
+        <div style="font-size:13px;color:var(--ink);line-height:1.55">
+          אימות דו-שלבי פעיל ונדרש בכל כניסה לאחר Passkey.
+          <div style="color:var(--muted);margin-top:4px" id="totpMetaText"></div>
+        </div>
+        <div class="btn-row">
+          <button class="mini-btn" type="button" id="regenBackupCodesBtn">הפק קודי גיבוי חדשים</button>
+          <button class="mini-btn" type="button" id="rotateTotpBtn">החלף מפתח</button>
+          <button class="mini-btn danger" type="button" id="disableTotpBtn">השבת MFA</button>
+        </div>
+      </div>
+
+      <div id="totpBackupPanel" class="backup-panel" style="display:none">
+        <h4>⚠️ שמור את קודי הגיבוי החד-פעמיים</h4>
+        <p>כל קוד ניתן לשימוש פעם אחת בלבד למקרה שאין גישה לאפליקציית האימות. הקודים מוצגים כעת בלבד (בדפדפן נשמר רק Hash).</p>
+        <div class="backup-grid" id="backupCodesGrid"></div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="mini-btn" type="button" id="copyBackupCodesBtn">העתק קודי גיבוי</button>
+          <button class="mini-btn" type="button" id="hideBackupCodesBtn">סגור רשימה</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field" style="margin-bottom:0">
+      <label for="autoLockSelect">נעילה אוטומטית בחוסר פעילות</label>
+      <select id="autoLockSelect">
+        <option value="1">דקה אחת</option>
+        <option value="5">5 דקות (ברירת מחדל)</option>
+        <option value="15">15 דקות</option>
+        <option value="30">30 דקות</option>
+        <option value="0">ללא טיימר (ננעל בסגירת טאב בלבד)</option>
+      </select>
+    </div>
+
+    <div class="security-note">
+      התחברות נשמרת ב־<code>sessionStorage</code> בלבד ונמחקת בסגירת הלשונית. מכיוון שהאתר סטטי ב־GitHub Pages, ניהול המפתחות והקישורים מתבצע בדפדפן זה.
+    </div>
+
+    <div class="modal-actions">
+      <button class="cancel" type="button" id="closeSecurityModal">סגור</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const CREDENTIALS_KEY = 'links_passkeys_v1';
-const ACCESS_KEY = 'links_dashboard_access_v1';
+const LEGACY_CREDENTIALS_KEY = 'links_passkeys_v1';
+const LEGACY_ACCESS_KEY = 'links_dashboard_access_v1';
+const CREDENTIALS_KEY = 'links_passkeys_v2';
+const USER_ID_KEY = 'links_passkey_user_id_v2';
+const SESSION_ACCESS_KEY = 'links_dashboard_session_v2';
+const AUTOLOCK_KEY = 'links_autolock_minutes_v2';
+const TOTP_KEY = 'links_totp_v2';
 const KEY = 'my-links-dashboard-v1';
 const JSON_URL = 'links.json';
 
 let links = [];
+let clockTimer = null;
+let autoLockInterval = null;
+let mfaTimerInterval = null;
+let toastTimer = null;
+let lastActivityAt = Date.now();
+let authBusy = false;
+let pendingMfaAuth = null;
+let pendingTotpSecret = null;
+let pendingTotpUri = '';
+let mfaFailCount = 0;
+let mfaLockedUntil = 0;
 
 const grid = document.getElementById('grid');
 const search = document.getElementById('search');
 const backdrop = document.getElementById('backdrop');
+const securityBackdrop = document.getElementById('securityBackdrop');
 const form = document.getElementById('linkForm');
+const addDeviceForm = document.getElementById('addDeviceForm');
 const lockScreen = document.getElementById('lockScreen');
+const lockBadge = document.getElementById('lockBadge');
+const lockTitle = document.getElementById('lockTitle');
+const lockSubtitle = document.getElementById('lockSubtitle');
+const setupFields = document.getElementById('setupFields');
+const firstDeviceNameInput = document.getElementById('firstDeviceName');
+const mfaFields = document.getElementById('mfaFields');
+const mfaCodeInput = document.getElementById('mfaCodeInput');
+const mfaCountdownEl = document.getElementById('mfaCountdown');
+const mfaProgressBar = document.getElementById('mfaProgressBar');
+const verifyMfaBtn = document.getElementById('verifyMfaBtn');
+const cancelMfaBtn = document.getElementById('cancelMfaBtn');
+const loginPasskeyBtn = document.getElementById('loginPasskey');
+const registerFirstBtn = document.getElementById('registerFirstPasskey');
 const mainContent = document.getElementById('mainContent');
 const clockBox = document.getElementById('clockBox');
 const statusMsg = document.getElementById('statusMsg');
 const logoutBtn = document.getElementById('logoutBtn');
+const openSecurityBtn = document.getElementById('openSecurityBtn');
+const deviceListEl = document.getElementById('deviceList');
+const devicesCountBadge = document.getElementById('devicesCountBadge');
+const legacyUpgradeBanner = document.getElementById('legacyUpgradeBanner');
+const autoLockSelect = document.getElementById('autoLockSelect');
+const addDeviceSubmitBtn = document.getElementById('addDeviceSubmit');
+const totpStatusBadge = document.getElementById('totpStatusBadge');
+const totpInactiveView = document.getElementById('totpInactiveView');
+const totpSetupView = document.getElementById('totpSetupView');
+const totpActiveView = document.getElementById('totpActiveView');
+const totpQrWrap = document.getElementById('totpQrWrap');
+const totpSecretText = document.getElementById('totpSecretText');
+const totpConfirmCode = document.getElementById('totpConfirmCode');
+const totpMetaText = document.getElementById('totpMetaText');
+const totpBackupPanel = document.getElementById('totpBackupPanel');
+const backupCodesGrid = document.getElementById('backupCodesGrid');
+const openOtpAuthLink = document.getElementById('openOtpAuthLink');
 
-// ===== עזרי Passkey =====
-function bufferToBase64(buffer) {
-  return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+// הסרת מפתח ההתחברות הקבוע מהגרסה הישנה כדי לאכוף sessionStorage
+localStorage.removeItem(LEGACY_ACCESS_KEY);
+
+// ===== עזרי קידוד וקריפטוגרפיה (WebAuthn + Web Crypto) =====
+function bufToB64Url(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
-function base64ToBuffer(base64) {
-  return Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+function b64UrlToBuf(str) {
+  const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
 }
 
+function b64StdToBuf(base64) {
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function sha256(data) {
+  const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+}
+
+function bytesEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+function derToP1363(derBytes, partLen = 32) {
+  const bytes = derBytes instanceof Uint8Array ? derBytes : new Uint8Array(derBytes);
+  let offset = 0;
+  if (bytes[offset++] !== 0x30) throw new Error('חתימת DER לא תקינה');
+  let seqLen = bytes[offset++];
+  if (seqLen & 0x80) {
+    const lenBytes = seqLen & 0x7f;
+    if (lenBytes === 0 || lenBytes > 2) throw new Error('אורך DER לא תקין');
+    seqLen = 0;
+    for (let i = 0; i < lenBytes; i++) seqLen = (seqLen << 8) | bytes[offset++];
+  }
+  if (offset + seqLen !== bytes.length) throw new Error('אורך רצף DER לא תואם');
+
+  function readInt() {
+    if (bytes[offset++] !== 0x02) throw new Error('מבנה DER INTEGER לא תקין');
+    const len = bytes[offset++];
+    if (len === 0 || offset + len > bytes.length) throw new Error('אורך DER INTEGER לא תקין');
+    let slice = bytes.subarray(offset, offset + len);
+    offset += len;
+    while (slice.length > 0 && slice[0] === 0x00) slice = slice.subarray(1);
+    if (slice.length > partLen) throw new Error('ערך DER חורג מהגודל המותר');
+    const out = new Uint8Array(partLen);
+    out.set(slice, partLen - slice.length);
+    return out;
+  }
+
+  const r = readInt();
+  const s = readInt();
+  if (offset !== bytes.length) throw new Error('בתים עודפים בחתימת DER');
+  const raw = new Uint8Array(partLen * 2);
+  raw.set(r, 0);
+  raw.set(s, partLen);
+  return raw;
+}
+
+function parseAuthData(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes.length < 37) throw new Error('נתוני המאמת קצרים מדי');
+  const rpIdHash = bytes.subarray(0, 32);
+  const flags = bytes[32];
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const signCount = view.getUint32(33, false);
+  return {
+    rpIdHash,
+    userPresent: Boolean(flags & 0x01),
+    userVerified: Boolean(flags & 0x04),
+    signCount,
+    raw: bytes
+  };
+}
+
+function verifyClientData(clientDataBuf, expectedType, expectedChallengeB64Url) {
+  const data = JSON.parse(new TextDecoder().decode(clientDataBuf));
+  if (data.type !== expectedType) throw new Error('סוג אימות WebAuthn לא תואם');
+  if (data.challenge !== expectedChallengeB64Url) throw new Error('אימות אתגר (Challenge) נכשל');
+  if (data.origin !== window.location.origin) throw new Error('מקור הדף (Origin) אינו תואם');
+  return data;
+}
+
+async function importPasskeyPublicKey(spkiB64Url, alg) {
+  const spki = b64UrlToBuf(spkiB64Url);
+  if (alg === -7) {
+    return crypto.subtle.importKey('spki', spki, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  }
+  if (alg === -257) {
+    return crypto.subtle.importKey('spki', spki, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  }
+  throw new Error('אלגוריתם מפתח לא נתמך (' + alg + ')');
+}
+
+async function verifyAssertionSignature(credRecord, assertion) {
+  const authDataBytes = new Uint8Array(assertion.response.authenticatorData);
+  const clientDataHash = await sha256(assertion.response.clientDataJSON);
+  const signedData = new Uint8Array(authDataBytes.length + clientDataHash.length);
+  signedData.set(authDataBytes, 0);
+  signedData.set(clientDataHash, authDataBytes.length);
+
+  const key = await importPasskeyPublicKey(credRecord.publicKey, credRecord.alg);
+  const sigBytes = new Uint8Array(assertion.response.signature);
+
+  if (credRecord.alg === -7) {
+    const rawSig = derToP1363(sigBytes, 32);
+    return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, rawSig, signedData);
+  }
+  if (credRecord.alg === -257) {
+    return crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, sigBytes, signedData);
+  }
+  return false;
+}
+
+// ===== מנוע TOTP (RFC 6238) וקודי גיבוי =====
+const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const BACKUP_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function bytesToBase32(bytes) {
+  let bits = 0;
+  let value = 0;
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    value = (value << 8) | bytes[i];
+    bits += 8;
+    while (bits >= 5) {
+      out += BASE32_ALPHABET[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) {
+    out += BASE32_ALPHABET[(value << (5 - bits)) & 31];
+  }
+  return out;
+}
+
+function base32ToBytes(str) {
+  const clean = String(str || '').toUpperCase().replace(/[\s=-]+/g, '');
+  let bits = 0;
+  let value = 0;
+  const out = [];
+  for (let i = 0; i < clean.length; i++) {
+    const idx = BASE32_ALPHABET.indexOf(clean[i]);
+    if (idx === -1) throw new Error('מפתח Base32 לא תקין');
+    value = (value << 5) | idx;
+    bits += 5;
+    if (bits >= 8) {
+      out.push((value >>> (bits - 8)) & 0xff);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+function formatBase32Secret(secret) {
+  return secret.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function timingSafeEqualStr(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function generateTotpAtCounter(secretBase32, counter) {
+  const secretBytes = base32ToBytes(secretBase32);
+  const counterBuf = new Uint8Array(8);
+  let t = counter;
+  for (let i = 7; i >= 0; i--) {
+    counterBuf[i] = t & 0xff;
+    t = Math.floor(t / 256);
+  }
+  const key = await crypto.subtle.importKey(
+    'raw',
+    secretBytes,
+    { name: 'HMAC', hash: 'SHA-1' },
+    false,
+    ['sign']
+  );
+  const hmac = new Uint8Array(await crypto.subtle.sign('HMAC', key, counterBuf));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const binCode =
+    ((hmac[offset] & 0x7f) << 24) |
+    ((hmac[offset + 1] & 0xff) << 16) |
+    ((hmac[offset + 2] & 0xff) << 8) |
+    (hmac[offset + 3] & 0xff);
+  return String(binCode % 1000000).padStart(6, '0');
+}
+
+async function verifyTotpCode(secretBase32, rawCode, lastUsedStep = -1) {
+  const code = String(rawCode || '').replace(/\s+/g, '');
+  if (!/^\d{6}$/.test(code)) return { valid: false, reason: 'format' };
+  const currentStep = Math.floor(Date.now() / 1000 / 30);
+  const offsets = [0, -1, 1];
+  for (const offset of offsets) {
+    const step = currentStep + offset;
+    const expected = await generateTotpAtCounter(secretBase32, step);
+    if (timingSafeEqualStr(code, expected)) {
+      if (lastUsedStep >= 0 && step <= lastUsedStep) {
+        return { valid: false, reason: 'reused', step };
+      }
+      return { valid: true, step };
+    }
+  }
+  return { valid: false, reason: 'mismatch' };
+}
+
+function getTotpConfig() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(TOTP_KEY) || 'null');
+    if (parsed && parsed.enabled && parsed.secret) return parsed;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function saveTotpConfig(cfg) {
+  if (!cfg) localStorage.removeItem(TOTP_KEY);
+  else localStorage.setItem(TOTP_KEY, JSON.stringify(cfg));
+}
+
+function isMfaEnabled() {
+  return Boolean(getTotpConfig());
+}
+
+function generateBackupCodePlain() {
+  const rnd = crypto.getRandomValues(new Uint8Array(8));
+  let s = '';
+  for (let i = 0; i < 8; i++) {
+    s += BACKUP_ALPHABET[rnd[i] % BACKUP_ALPHABET.length];
+  }
+  return s.slice(0, 4) + '-' + s.slice(4);
+}
+
+async function hashBackupCode(code) {
+  const norm = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const digest = await sha256(norm);
+  return Array.from(digest, b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function createBackupCodesSet(count = 6) {
+  const plainCodes = [];
+  const hashes = [];
+  for (let i = 0; i < count; i++) {
+    const code = generateBackupCodePlain();
+    plainCodes.push(code);
+    hashes.push(await hashBackupCode(code));
+  }
+  return { plainCodes, hashes };
+}
+
+function buildOtpAuthUri(secretBase32) {
+  const issuer = 'הקישורים שלי';
+  const host = window.location.hostname || 'tools.knizo.com';
+  const label = `${issuer}:owner@${host}`;
+  return `otpauth://totp/${encodeURIComponent(label)}?secret=${encodeURIComponent(secretBase32)}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
+}
+
+// ===== ניהול מאגר מכשירים =====
 function getStoredCredentials() {
   try {
-    return JSON.parse(localStorage.getItem(CREDENTIALS_KEY) || '[]');
+    const parsed = JSON.parse(localStorage.getItem(CREDENTIALS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter(c => c && c.id && c.publicKey) : [];
   } catch {
     return [];
   }
 }
 
-function saveCredentialId(id) {
-  const list = getStoredCredentials();
-  if (!list.includes(id)) {
-    list.push(id);
-    localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(list));
+function saveStoredCredentials(list) {
+  localStorage.setItem(CREDENTIALS_KEY, JSON.stringify(list));
+}
+
+function getLegacyCredentials() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LEGACY_CREDENTIALS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter(x => typeof x === 'string' && x.length > 0) : [];
+  } catch {
+    return [];
   }
+}
+
+function saveLegacyCredentials(list) {
+  if (!list.length) localStorage.removeItem(LEGACY_CREDENTIALS_KEY);
+  else localStorage.setItem(LEGACY_CREDENTIALS_KEY, JSON.stringify(list));
+}
+
+function hasAnyCredentials() {
+  return getStoredCredentials().length > 0 || getLegacyCredentials().length > 0;
+}
+
+function getOrCreateUserId() {
+  let stored = localStorage.getItem(USER_ID_KEY);
+  if (!stored) {
+    stored = bufToB64Url(crypto.getRandomValues(new Uint8Array(16)));
+    localStorage.setItem(USER_ID_KEY, stored);
+  }
+  return b64UrlToBuf(stored);
+}
+
+function detectDeviceName() {
+  const ua = navigator.userAgent || '';
+  let os = 'מכשיר';
+  if (/iPhone/i.test(ua)) os = 'iPhone';
+  else if (/iPad/i.test(ua)) os = 'iPad';
+  else if (/Android/i.test(ua)) os = 'Android';
+  else if (/Windows/i.test(ua)) os = 'Windows';
+  else if (/Mac OS X|Macintosh/i.test(ua)) os = 'Mac';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+
+  let browser = '';
+  if (/Edg\//i.test(ua)) browser = 'Edge';
+  else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+  else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+  else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+  return browser ? `${browser} ב-${os}` : os;
+}
+
+function getWebAuthnEnvError() {
+  if (!window.isSecureContext || !window.location.hostname) {
+    return 'Passkey דורש חיבור מאובטח (HTTPS או localhost). לא ניתן להשתמש בקובץ מקומי (file://).';
+  }
+  if (!window.PublicKeyCredential || !navigator.credentials || !window.crypto || !crypto.subtle) {
+    return 'הדפדפן אינו תומך ב-Passkeys או ב-Web Crypto API.';
+  }
+  return null;
+}
+
+function formatWebAuthnError(err, actionLabel) {
+  if (!err) return `${actionLabel} נכשל`;
+  switch (err.name) {
+    case 'NotAllowedError':
+      return 'האימות בוטל או שפג הזמן המוקצב.';
+    case 'InvalidStateError':
+      return 'מכשיר זה כבר רשום במערכת.';
+    case 'SecurityError':
+      return 'שגיאת אבטחה: ודא שהדומיין (HTTPS) תקין.';
+    case 'NotSupportedError':
+      return 'אמצעי האימות שנבחר אינו נתמך במכשיר זה.';
+    case 'AbortError':
+      return 'הפעולה הופסקה.';
+    default:
+      return err.message ? `${actionLabel}: ${err.message}` : `${actionLabel} נכשל`;
+  }
+}
+
+function setStatus(text, type = '') {
+  statusMsg.textContent = text;
+  statusMsg.className = 'status-msg' + (type ? ' ' + type : '');
+}
+
+function setAuthBusy(busy) {
+  authBusy = busy;
+  loginPasskeyBtn.disabled = busy;
+  registerFirstBtn.disabled = busy;
+  verifyMfaBtn.disabled = busy;
+  if (addDeviceSubmitBtn) addDeviceSubmitBtn.disabled = busy;
+}
+
+function stopMfaCountdown() {
+  if (mfaTimerInterval) {
+    clearInterval(mfaTimerInterval);
+    mfaTimerInterval = null;
+  }
+}
+
+function updateMfaCountdown() {
+  const sec = Math.floor(Date.now() / 1000) % 30;
+  const remaining = 30 - sec;
+  mfaCountdownEl.textContent = String(remaining);
+  mfaProgressBar.style.width = `${(remaining / 30) * 100}%`;
+}
+
+function enterMfaStep(deviceLabel) {
+  pendingMfaAuth = { deviceLabel, passedAt: Date.now() };
+  setupFields.style.display = 'none';
+  loginPasskeyBtn.style.display = 'none';
+  registerFirstBtn.style.display = 'none';
+  mfaFields.style.display = 'block';
+  mfaCodeInput.value = '';
+  lockBadge.textContent = '🔢 שלב 2 מתוך 2 · אימות MFA';
+  lockTitle.textContent = '🔑 הזן קוד מתחלף';
+  lockSubtitle.textContent = `המכשיר (${deviceLabel}) אומת. כעת הזן קוד בן 6 ספרות מאפליקציית האימות או קוד גיבוי.`;
+  setStatus('');
+  updateMfaCountdown();
+  stopMfaCountdown();
+  mfaTimerInterval = setInterval(updateMfaCountdown, 1000);
+  setTimeout(() => mfaCodeInput.focus(), 50);
+}
+
+function updateLockScreenUI() {
+  stopMfaCountdown();
+  pendingMfaAuth = null;
+  mfaFields.style.display = 'none';
+
+  const v2 = getStoredCredentials();
+  const legacy = getLegacyCredentials();
+  const total = v2.length + legacy.length;
+  const envError = getWebAuthnEnvError();
+  const mfaOn = isMfaEnabled();
+
+  if (total === 0) {
+    lockBadge.textContent = '✨ הגדרה ראשונית';
+    lockTitle.textContent = '🔐 הגדרת Passkey ראשון';
+    lockSubtitle.textContent = 'רשום את המכשיר הראשון כדי לנעול את הדף. לאחר מכן ניתן יהיה להוסיף מכשירים נוספים רק לאחר כניסה מאומתת.';
+    setupFields.style.display = 'block';
+    loginPasskeyBtn.style.display = 'none';
+    registerFirstBtn.style.display = 'inline-flex';
+  } else {
+    lockBadge.textContent = mfaOn
+      ? `🛡️ שלב 1/2 · ${total} ${total === 1 ? 'מכשיר' : 'מכשירים'} + MFA`
+      : `🛡️ ${total} ${total === 1 ? 'מכשיר רשום' : 'מכשירים רשומים'}`;
+    lockTitle.textContent = '🔐 כניסה מאובטחת';
+    lockSubtitle.textContent = legacy.length && !v2.length
+      ? 'זוהה מכשיר מגרסה קודמת. התחבר כדי לשדרג לאימות קריפטוגרפי מלא.'
+      : mfaOn
+        ? 'אימות דו-שלבי פעיל: אמת תחילה עם Passkey ולאחר מכן הזן קוד מתחלף'
+        : 'רק מכשירים רשומים ומאומתים יכולים לפתוח את הדף';
+    setupFields.style.display = 'none';
+    loginPasskeyBtn.style.display = 'inline-flex';
+    registerFirstBtn.style.display = 'none';
+  }
+
+  if (envError) {
+    setStatus(envError, 'error');
+    loginPasskeyBtn.disabled = true;
+    registerFirstBtn.disabled = true;
+  } else {
+    setStatus('');
+    loginPasskeyBtn.disabled = false;
+    registerFirstBtn.disabled = false;
+  }
+}
+
+// ===== ניהול סשן ונעילה אוטומטית =====
+function getAutoLockMinutes() {
+  const raw = localStorage.getItem(AUTOLOCK_KEY);
+  if (raw === null) return 5;
+  const num = Number(raw);
+  return Number.isFinite(num) && num >= 0 ? num : 5;
 }
 
 function isUnlocked() {
-  return localStorage.getItem(ACCESS_KEY) === 'granted';
+  return sessionStorage.getItem(SESSION_ACCESS_KEY) === 'granted' && hasAnyCredentials();
+}
+
+function touchActivity() {
+  lastActivityAt = Date.now();
+}
+
+function startAutoLockWatcher() {
+  stopAutoLockWatcher();
+  touchActivity();
+  autoLockInterval = setInterval(() => {
+    if (!isUnlocked()) return;
+    const mins = getAutoLockMinutes();
+    if (mins > 0 && Date.now() - lastActivityAt >= mins * 60 * 1000) {
+      lockApp('האתר ננעל אוטומטית עקב חוסר פעילות');
+    }
+  }, 5000);
+}
+
+function stopAutoLockWatcher() {
+  if (autoLockInterval) {
+    clearInterval(autoLockInterval);
+    autoLockInterval = null;
+  }
 }
 
 function grantAccess() {
-  localStorage.setItem(ACCESS_KEY, 'granted');
+  stopMfaCountdown();
+  pendingMfaAuth = null;
+  mfaFailCount = 0;
+  sessionStorage.setItem(SESSION_ACCESS_KEY, 'granted');
   lockScreen.classList.add('hidden');
   mainContent.style.display = 'block';
   clockBox.style.display = 'block';
-  logoutBtn.style.display = 'block';
   loadFromJson(false);
   updateClock();
-  setInterval(updateClock, 1000);
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = setInterval(updateClock, 1000);
+  startAutoLockWatcher();
 }
 
-function logout() {
-  localStorage.removeItem(ACCESS_KEY);
-  location.reload();
+function lockApp(reasonMsg = '') {
+  sessionStorage.removeItem(SESSION_ACCESS_KEY);
+  stopAutoLockWatcher();
+  stopMfaCountdown();
+  pendingMfaAuth = null;
+  if (clockTimer) {
+    clearInterval(clockTimer);
+    clockTimer = null;
+  }
+  close();
+  closeSecurityModal();
+  links = [];
+  grid.innerHTML = '';
+  mainContent.style.display = 'none';
+  clockBox.style.display = 'none';
+  lockScreen.classList.remove('hidden');
+  updateLockScreenUI();
+  if (reasonMsg) {
+    setStatus(reasonMsg, 'info');
+    toast(reasonMsg);
+  }
 }
 
-// ===== רישום Passkey חדש =====
-async function registerPasskey() {
-  statusMsg.textContent = 'ממתין לאימות במכשיר...';
-  
-  if (!window.PublicKeyCredential) {
-    statusMsg.textContent = 'הדפדפן לא תומך ב-Passkeys';
+// ===== רישום Passkey חדש (עם חילוץ מפתח ציבורי ואימות מלא) =====
+async function createAndSavePasskey({ deviceName = '', attachment = 'any', allowInitialSetup = false } = {}) {
+  const envError = getWebAuthnEnvError();
+  if (envError) throw new Error(envError);
+
+  if (!allowInitialSetup && !isUnlocked()) {
+    throw new Error('נדרשת כניסה מאומתת לפני הוספת מכשיר חדש.');
+  }
+
+  const existingV2 = getStoredCredentials();
+  const existingLegacy = getLegacyCredentials();
+  const excludeCredentials = [
+    ...existingV2.map(c => ({ id: b64UrlToBuf(c.id), type: 'public-key' })),
+    ...existingLegacy.map(id => ({ id: b64StdToBuf(id), type: 'public-key' }))
+  ];
+
+  const challenge = crypto.getRandomValues(new Uint8Array(32));
+  const challengeB64Url = bufToB64Url(challenge);
+  const rpId = window.location.hostname;
+
+  const authenticatorSelection = {
+    userVerification: 'required',
+    residentKey: 'preferred'
+  };
+  if (attachment === 'platform' || attachment === 'cross-platform') {
+    authenticatorSelection.authenticatorAttachment = attachment;
+  }
+
+  const credential = await navigator.credentials.create({
+    publicKey: {
+      challenge,
+      rp: { name: 'הקישורים שלי', id: rpId },
+      user: {
+        id: getOrCreateUserId(),
+        name: 'owner@' + rpId,
+        displayName: 'בעל האתר'
+      },
+      pubKeyCredParams: [
+        { alg: -7, type: 'public-key' },   // ES256
+        { alg: -257, type: 'public-key' }  // RS256
+      ],
+      excludeCredentials,
+      authenticatorSelection,
+      timeout: 60000,
+      attestation: 'none'
+    }
+  });
+
+  if (!credential || !credential.response) {
+    throw new Error('לא התקבלה תשובה מהמאמת');
+  }
+
+  const res = credential.response;
+  verifyClientData(res.clientDataJSON, 'webauthn.create', challengeB64Url);
+
+  let signCount = 0;
+  if (typeof res.getAuthenticatorData === 'function') {
+    const authData = parseAuthData(res.getAuthenticatorData());
+    const expectedRpHash = await sha256(rpId);
+    if (!bytesEqual(authData.rpIdHash, expectedRpHash)) {
+      throw new Error('מזהה הדומיין (RP ID) ברישום לא תואם');
+    }
+    if (!authData.userPresent || !authData.userVerified) {
+      throw new Error('לא בוצע אימות משתמש מלא (UV/UP)');
+    }
+    signCount = authData.signCount;
+  }
+
+  if (typeof res.getPublicKey !== 'function' || typeof res.getPublicKeyAlgorithm !== 'function') {
+    throw new Error('הדפדפן אינו תומך בחילוץ מפתח ציבורי (getPublicKey). נסה דפדפן מעודכן.');
+  }
+
+  const publicKeyBuf = res.getPublicKey();
+  const alg = res.getPublicKeyAlgorithm();
+  if (!publicKeyBuf || (alg !== -7 && alg !== -257)) {
+    throw new Error('מפתח ציבורי או אלגוריתם אינם נתמכים');
+  }
+
+  const publicKeyB64Url = bufToB64Url(publicKeyBuf);
+  // וידוא שניתן לייבא את המפתח הציבורי לשימוש עתידי
+  await importPasskeyPublicKey(publicKeyB64Url, alg);
+
+  const transports = typeof res.getTransports === 'function' ? res.getTransports() : ['internal', 'hybrid'];
+  const credId = bufToB64Url(credential.rawId);
+  const nowIso = new Date().toISOString();
+  const cleanName = deviceName.trim() || detectDeviceName();
+
+  const updated = existingV2.filter(c => c.id !== credId);
+  updated.push({
+    id: credId,
+    name: cleanName,
+    publicKey: publicKeyB64Url,
+    alg,
+    transports: Array.isArray(transports) && transports.length ? transports : ['internal', 'hybrid'],
+    signCount,
+    createdAt: nowIso,
+    lastUsedAt: nowIso
+  });
+  saveStoredCredentials(updated);
+  return cleanName;
+}
+
+async function registerFirstPasskey() {
+  if (authBusy) return;
+  if (hasAnyCredentials()) {
+    setStatus('כבר קיימים מכשירים רשומים. יש להתחבר קודם.', 'error');
+    updateLockScreenUI();
     return;
   }
 
+  setAuthBusy(true);
+  setStatus('ממתין לאימות ביומטרי / Passkey במכשיר...', 'info');
   try {
-    const challenge = crypto.getRandomValues(new Uint8Array(32));
-    
-    const credential = await navigator.credentials.create({
-      publicKey: {
-        challenge,
-        rp: { name: "הקישורים שלי", id: window.location.hostname },
-        user: {
-          id: crypto.getRandomValues(new Uint8Array(16)),
-          name: "user@links.local",
-          displayName: "משתמש מאושר"
-        },
-        pubKeyCredParams: [
-          { alg: -7, type: "public-key" },   // ES256
-          { alg: -257, type: "public-key" }  // RS256
-        ],
-        authenticatorSelection: {
-          authenticatorAttachment: "platform", // מעדיף טביעת אצבע / פנים של המכשיר
-          userVerification: "required",
-          residentKey: "preferred"
-        },
-        timeout: 60000,
-        attestation: "none"
-      }
+    const name = await createAndSavePasskey({
+      deviceName: firstDeviceNameInput.value,
+      attachment: 'any',
+      allowInitialSetup: true
     });
-
-    if (credential) {
-      const id = bufferToBase64(credential.rawId);
-      saveCredentialId(id);
-      statusMsg.textContent = 'המכשיר נרשם בהצלחה!';
-      toast('המכשיר נרשם בהצלחה');
-      setTimeout(() => grantAccess(), 800);
-    }
+    firstDeviceNameInput.value = '';
+    setStatus(`המכשיר "${name}" נרשם ואומת בהצלחה!`, 'success');
+    toast('המכשיר נרשם בהצלחה');
+    setTimeout(() => grantAccess(), 500);
   } catch (err) {
     console.error(err);
-    statusMsg.textContent = 'הרישום בוטל או נכשל';
+    setStatus(formatWebAuthnError(err, 'הרישום נכשל'), 'error');
+  } finally {
+    setAuthBusy(false);
   }
 }
 
-// ===== התחברות עם Passkey =====
+// ===== התחברות עם Passkey + אימות חתימה מלא =====
 async function loginWithPasskey() {
-  statusMsg.textContent = 'ממתין לאימות...';
-  
-  const stored = getStoredCredentials();
-  if (stored.length === 0) {
-    statusMsg.textContent = 'אין מכשירים רשומים. קודם צריך לרשום מכשיר.';
+  if (authBusy) return;
+  const envError = getWebAuthnEnvError();
+  if (envError) {
+    setStatus(envError, 'error');
     return;
   }
 
+  const v2Creds = getStoredCredentials();
+  const legacyCreds = getLegacyCredentials();
+  if (!v2Creds.length && !legacyCreds.length) {
+    updateLockScreenUI();
+    return;
+  }
+
+  setAuthBusy(true);
+  setStatus('ממתין לאימות Passkey...', 'info');
+
   try {
     const challenge = crypto.getRandomValues(new Uint8Array(32));
-    
-    const credential = await navigator.credentials.get({
+    const challengeB64Url = bufToB64Url(challenge);
+    const rpId = window.location.hostname;
+
+    const allowCredentials = [
+      ...v2Creds.map(c => ({
+        id: b64UrlToBuf(c.id),
+        type: 'public-key',
+        transports: c.transports || ['internal', 'hybrid']
+      })),
+      ...legacyCreds.map(id => ({
+        id: b64StdToBuf(id),
+        type: 'public-key',
+        transports: ['internal', 'hybrid']
+      }))
+    ];
+
+    const assertion = await navigator.credentials.get({
       publicKey: {
         challenge,
-        rpId: window.location.hostname,
-        allowCredentials: stored.map(id => ({
-          id: base64ToBuffer(id),
-          type: "public-key",
-          transports: ["internal", "hybrid"]
-        })),
-        userVerification: "required",
+        rpId,
+        allowCredentials,
+        userVerification: 'required',
         timeout: 60000
       }
     });
 
-    if (credential) {
-      statusMsg.textContent = 'הכניסה אושרה';
-      toast('ברוך הבא');
-      grantAccess();
+    if (!assertion || !assertion.response) {
+      throw new Error('לא התקבל אישור מהמאמת');
     }
+
+    verifyClientData(assertion.response.clientDataJSON, 'webauthn.get', challengeB64Url);
+
+    const authData = parseAuthData(assertion.response.authenticatorData);
+    const expectedRpHash = await sha256(rpId);
+    if (!bytesEqual(authData.rpIdHash, expectedRpHash)) {
+      throw new Error('מזהה הדומיין (RP ID) לא תואם');
+    }
+    if (!authData.userPresent || !authData.userVerified) {
+      throw new Error('נדרש אימות משתמש מלא (טביעת אצבע / פנים / PIN)');
+    }
+
+    const assertionIdB64Url = bufToB64Url(assertion.rawId);
+    const matchedV2 = v2Creds.find(c => c.id === assertionIdB64Url);
+
+    if (matchedV2) {
+      const prevCount = Number(matchedV2.signCount || 0);
+      if ((prevCount > 0 || authData.signCount > 0) && authData.signCount <= prevCount) {
+        throw new Error('זוהתה חריגה במונה החתימות (חשד לשכפול מפתח)');
+      }
+
+      const sigValid = await verifyAssertionSignature(matchedV2, assertion);
+      if (!sigValid) {
+        throw new Error('החתימה הקריפטוגרפית לא אומתה');
+      }
+
+      matchedV2.signCount = authData.signCount;
+      matchedV2.lastUsedAt = new Date().toISOString();
+      saveStoredCredentials(v2Creds);
+
+      if (isMfaEnabled()) {
+        enterMfaStep(matchedV2.name);
+        return;
+      }
+
+      setStatus('הכניסה אומתה קריפטוגרפית!', 'success');
+      toast('ברוך הבא, ' + matchedV2.name);
+      grantAccess();
+      return;
+    }
+
+    // תמיכה זמנית בכניסה עם מכשיר ישן (v1) לצורך שדרוג
+    const assertionIdStd = btoa(String.fromCharCode(...new Uint8Array(assertion.rawId)));
+    if (legacyCreds.includes(assertionIdStd)) {
+      if (isMfaEnabled()) {
+        enterMfaStep('מכשיר ישן (v1)');
+        return;
+      }
+      setStatus('כניסה ממכשיר ישן אושרה — מומלץ לשדרג בהגדרות אבטחה', 'info');
+      toast('התחברת עם מכשיר ישן — מומלץ לרשום מכשיר חדש באבטחה');
+      grantAccess();
+      return;
+    }
+
+    throw new Error('המכשיר שהתקבל אינו תואם למכשירים הרשומים');
   } catch (err) {
     console.error(err);
-    statusMsg.textContent = 'האימות נכשל או בוטל';
+    setStatus(formatWebAuthnError(err, 'האימות נכשל'), 'error');
+  } finally {
+    setAuthBusy(false);
   }
 }
 
-// אירועים של מסך הנעילה
-document.getElementById('registerPasskey').addEventListener('click', registerPasskey);
-document.getElementById('loginPasskey').addEventListener('click', loginWithPasskey);
-logoutBtn.addEventListener('click', logout);
+async function verifyMfaAndUnlock() {
+  if (authBusy) return;
+  if (!pendingMfaAuth) {
+    updateLockScreenUI();
+    return;
+  }
+  if (Date.now() - pendingMfaAuth.passedAt > 2 * 60 * 1000) {
+    updateLockScreenUI();
+    setStatus('פג תוקף שלב ה-Passkey, יש לאמת מחדש.', 'error');
+    return;
+  }
+  if (Date.now() < mfaLockedUntil) {
+    const waitSec = Math.ceil((mfaLockedUntil - Date.now()) / 1000);
+    setStatus(`יותר מדי ניסיונות שגויים. נסה שוב בעוד ${waitSec} שניות.`, 'error');
+    return;
+  }
+
+  const cfg = getTotpConfig();
+  if (!cfg) {
+    grantAccess();
+    return;
+  }
+
+  const raw = mfaCodeInput.value.trim();
+  if (!raw) {
+    setStatus('נא להזין קוד מתחלף בן 6 ספרות או קוד גיבוי.', 'error');
+    mfaCodeInput.focus();
+    return;
+  }
+
+  setAuthBusy(true);
+  try {
+    const cleanDigits = raw.replace(/\s+/g, '');
+    if (/^\d{6}$/.test(cleanDigits)) {
+      const res = await verifyTotpCode(cfg.secret, cleanDigits, Number(cfg.lastUsedStep ?? -1));
+      if (res.valid) {
+        cfg.lastUsedStep = res.step;
+        saveTotpConfig(cfg);
+        setStatus('האימות הדו-שלבי הושלם!', 'success');
+        toast('ברוך הבא, ' + pendingMfaAuth.deviceLabel);
+        grantAccess();
+        return;
+      }
+      if (res.reason === 'reused') {
+        const nextSec = 30 - (Math.floor(Date.now() / 1000) % 30);
+        setStatus(`קוד זה כבר נוצל. המתן לקוד הבא (בעוד ${nextSec} שניות).`, 'info');
+        return;
+      }
+    } else {
+      // בדיקת קוד גיבוי חד-פעמי
+      const normBackup = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (normBackup.length === 8 && Array.isArray(cfg.backupHashes)) {
+        const digest = await hashBackupCode(normBackup);
+        const matchIdx = cfg.backupHashes.findIndex(h => timingSafeEqualStr(h, digest));
+        if (matchIdx !== -1) {
+          cfg.backupHashes.splice(matchIdx, 1);
+          saveTotpConfig(cfg);
+          const left = cfg.backupHashes.length;
+          toast(`נכנסת עם קוד גיבוי (נותרו ${left} קודים)`);
+          grantAccess();
+          return;
+        }
+      }
+    }
+
+    mfaFailCount += 1;
+    if (mfaFailCount >= 5) {
+      mfaLockedUntil = Date.now() + 15000;
+      mfaFailCount = 0;
+      setStatus('5 ניסיונות שגויים — ההזנה הושהתה ל-15 שניות.', 'error');
+    } else {
+      setStatus('קוד שגוי. בדוק שהשעה במכשיר מסונכרנת ונסה שוב.', 'error');
+    }
+    mfaCodeInput.select();
+  } catch (err) {
+    console.error(err);
+    setStatus('שגיאה באימות הקוד המתחלף', 'error');
+  } finally {
+    setAuthBusy(false);
+  }
+}
+
+// ===== ממשק ניהול מכשירים והגדרות אבטחה =====
+function formatDateHe(iso) {
+  if (!iso) return 'לא ידוע';
+  try {
+    return new Date(iso).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+  } catch {
+    return iso;
+  }
+}
+
+function renderDevices() {
+  const v2 = getStoredCredentials();
+  const legacy = getLegacyCredentials();
+  const total = v2.length + legacy.length;
+
+  devicesCountBadge.textContent = `${total} ${total === 1 ? 'מכשיר' : 'מכשירים'}`;
+  legacyUpgradeBanner.style.display = legacy.length > 0 ? 'block' : 'none';
+  autoLockSelect.value = String(getAutoLockMinutes());
+
+  if (total === 0) {
+    deviceListEl.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:10px 0">אין מכשירים רשומים.</div>';
+    return;
+  }
+
+  const v2Html = v2.map(c => {
+    const algLabel = c.alg === -7 ? 'ES256' : c.alg === -257 ? 'RS256' : String(c.alg);
+    return `<div class="device-item">
+      <div class="device-info">
+        <div class="device-name">
+          <span>${esc(c.name || 'מכשיר')}</span>
+          <span class="device-badge">${esc(algLabel)} · מאומת</span>
+        </div>
+        <div class="device-meta">
+          נרשם: ${esc(formatDateHe(c.createdAt))} · שימוש אחרון: ${esc(formatDateHe(c.lastUsedAt))} · מונה: ${Number(c.signCount || 0)}
+        </div>
+      </div>
+      <div class="device-actions">
+        <button class="mini-btn" type="button" data-action="rename" data-id="${esc(c.id)}">שנה שם</button>
+        <button class="mini-btn danger" type="button" data-action="delete" data-id="${esc(c.id)}">מחק</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const legacyHtml = legacy.map((id, idx) => `
+    <div class="device-item">
+      <div class="device-info">
+        <div class="device-name">
+          <span>מכשיר ישן #${idx + 1}</span>
+          <span class="device-badge legacy">ללא מפתח ציבורי (v1)</span>
+        </div>
+        <div class="device-meta">נשמר לפני השדרוג — מומלץ למחוק לאחר רישום מכשיר חדש</div>
+      </div>
+      <div class="device-actions">
+        <button class="mini-btn danger" type="button" data-action="delete-legacy" data-id="${esc(id)}">מחק</button>
+      </div>
+    </div>
+  `).join('');
+
+  deviceListEl.innerHTML = v2Html + legacyHtml;
+}
+
+async function copyToClipboard(text, successMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    toast(successMsg);
+  } catch {
+    toast('לא ניתן להעתיק אוטומטית — סמן והעתק ידנית');
+  }
+}
+
+function renderTotpSettings() {
+  const cfg = getTotpConfig();
+  if (pendingTotpSecret) {
+    totpStatusBadge.textContent = 'בהגדרה';
+    totpStatusBadge.className = 'totp-status';
+    totpInactiveView.style.display = 'none';
+    totpActiveView.style.display = 'none';
+    totpSetupView.style.display = 'block';
+    return;
+  }
+
+  totpSetupView.style.display = 'none';
+  if (cfg) {
+    totpStatusBadge.textContent = 'פעיל ✓';
+    totpStatusBadge.className = 'totp-status active';
+    totpInactiveView.style.display = 'none';
+    totpActiveView.style.display = 'block';
+    const left = Array.isArray(cfg.backupHashes) ? cfg.backupHashes.length : 0;
+    totpMetaText.textContent = `הופעל: ${formatDateHe(cfg.createdAt)} · קודי גיבוי זמינים: ${left}`;
+  } else {
+    totpStatusBadge.textContent = 'כבוי';
+    totpStatusBadge.className = 'totp-status';
+    totpInactiveView.style.display = 'block';
+    totpActiveView.style.display = 'none';
+    totpBackupPanel.style.display = 'none';
+  }
+}
+
+function startTotpSetup() {
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  pendingTotpSecret = bytesToBase32(bytes);
+  pendingTotpUri = buildOtpAuthUri(pendingTotpSecret);
+  totpSecretText.textContent = formatBase32Secret(pendingTotpSecret);
+  openOtpAuthLink.href = pendingTotpUri;
+  totpConfirmCode.value = '';
+  totpBackupPanel.style.display = 'none';
+
+  if (typeof window.qrcode === 'function') {
+    try {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(pendingTotpUri);
+      qr.make();
+      totpQrWrap.innerHTML = qr.createSvgTag(4, 2) + '<small style="color:var(--muted);font-size:12px">סרוק עם Google / Microsoft Authenticator</small>';
+    } catch {
+      totpQrWrap.innerHTML = '<small style="color:var(--muted);font-size:12px">השתמש במפתח הידני או בקישור למטה</small>';
+    }
+  } else {
+    totpQrWrap.innerHTML = '<small style="color:var(--muted);font-size:12px">תצוגת QR לא נטענה — השתמש במפתח הידני או בקישור למטה</small>';
+  }
+
+  renderTotpSettings();
+  setTimeout(() => totpConfirmCode.focus(), 50);
+}
+
+function showBackupCodes(plainCodes) {
+  backupCodesGrid.innerHTML = plainCodes
+    .map(c => `<div class="backup-code">${esc(c)}</div>`)
+    .join('');
+  totpBackupPanel.dataset.codes = plainCodes.join('\n');
+  totpBackupPanel.style.display = 'block';
+}
+
+function openSecurityModal() {
+  pendingTotpSecret = null;
+  pendingTotpUri = '';
+  totpBackupPanel.style.display = 'none';
+  renderDevices();
+  renderTotpSettings();
+  securityBackdrop.classList.add('show');
+}
+
+function closeSecurityModal() {
+  pendingTotpSecret = null;
+  pendingTotpUri = '';
+  securityBackdrop.classList.remove('show');
+}
+
+deviceListEl.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+
+  if (action === 'rename') {
+    const list = getStoredCredentials();
+    const item = list.find(c => c.id === id);
+    if (!item) return;
+    const nextName = prompt('הזן שם חדש למכשיר:', item.name || '');
+    if (nextName === null) return;
+    const trimmed = nextName.trim();
+    if (!trimmed) {
+      toast('שם המכשיר לא יכול להיות ריק');
+      return;
+    }
+    item.name = trimmed.slice(0, 40);
+    saveStoredCredentials(list);
+    renderDevices();
+    toast('שם המכשיר עודכן');
+  } else if (action === 'delete') {
+    const list = getStoredCredentials();
+    const legacy = getLegacyCredentials();
+    const isLast = list.length + legacy.length <= 1;
+    const msg = isLast
+      ? 'זהו המכשיר האחרון הרשום. מחיקתו תחזיר את הדף למצב הגדרה ראשונית ותנעל את האתר. להמשיך?'
+      : 'למחוק את המכשיר מהרשימה?';
+    if (!confirm(msg)) return;
+    saveStoredCredentials(list.filter(c => c.id !== id));
+    toast('המכשיר נמחק');
+    if (isLast) {
+      lockApp('כל המכשירים נמחקו. נדרש רישום מכשיר חדש.');
+    } else {
+      renderDevices();
+    }
+  } else if (action === 'delete-legacy') {
+    const v2 = getStoredCredentials();
+    const legacy = getLegacyCredentials();
+    const isLast = v2.length + legacy.length <= 1;
+    if (isLast && !confirm('זהו המכשיר האחרון הרשום. מחיקתו תנעל את האתר עד לרישום מחדש. להמשיך?')) {
+      return;
+    }
+    saveLegacyCredentials(legacy.filter(x => x !== id));
+    toast('המכשיר הישן הוסר');
+    if (isLast) {
+      lockApp('המכשיר הוסר. רשום כעת Passkey מאובטח חדש.');
+    } else {
+      renderDevices();
+    }
+  }
+});
+
+addDeviceForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (authBusy) return;
+  const nameEl = document.getElementById('newDeviceName');
+  const attachment = document.getElementById('authAttachment').value;
+  setAuthBusy(true);
+  addDeviceSubmitBtn.textContent = 'ממתין לאימות...';
+  try {
+    const savedName = await createAndSavePasskey({
+      deviceName: nameEl.value,
+      attachment,
+      allowInitialSetup: false
+    });
+    nameEl.value = '';
+    renderDevices();
+    toast(`המכשיר "${savedName}" נוסף בהצלחה`);
+  } catch (err) {
+    console.error(err);
+    toast(formatWebAuthnError(err, 'הוספת המכשיר נכשלה'));
+  } finally {
+    setAuthBusy(false);
+    addDeviceSubmitBtn.textContent = '＋ רשום מכשיר נוסף';
+  }
+});
+
+autoLockSelect.addEventListener('change', () => {
+  localStorage.setItem(AUTOLOCK_KEY, autoLockSelect.value);
+  touchActivity();
+  const mins = Number(autoLockSelect.value);
+  toast(mins > 0 ? `נעילה אוטומטית הוגדרה ל-${mins} דקות` : 'נעילה אוטומטית הוגדרה לסגירת טאב בלבד');
+});
+
+// אירועי TOTP MFA
+document.getElementById('startTotpSetupBtn').addEventListener('click', startTotpSetup);
+document.getElementById('rotateTotpBtn').addEventListener('click', () => {
+  if (confirm('החלפת המפתח תבטל את הקוד הנוכחי באפליקציה שלך לאחר שתאמת את המפתח החדש. להמשיך?')) {
+    startTotpSetup();
+  }
+});
+document.getElementById('cancelTotpSetupBtn').addEventListener('click', () => {
+  pendingTotpSecret = null;
+  pendingTotpUri = '';
+  renderTotpSettings();
+});
+document.getElementById('copyTotpSecretBtn').addEventListener('click', () => {
+  if (pendingTotpSecret) copyToClipboard(pendingTotpSecret, 'המפתח הסודי הועתק');
+});
+document.getElementById('copyOtpAuthBtn').addEventListener('click', () => {
+  if (pendingTotpUri) copyToClipboard(pendingTotpUri, 'קישור ה-otpauth הועתק');
+});
+
+async function confirmTotpActivation() {
+  if (!pendingTotpSecret) return;
+  const code = totpConfirmCode.value.replace(/\s+/g, '');
+  if (!/^\d{6}$/.test(code)) {
+    toast('נא להזין קוד בן 6 ספרות מאפליקציית האימות');
+    totpConfirmCode.focus();
+    return;
+  }
+  const res = await verifyTotpCode(pendingTotpSecret, code);
+  if (!res.valid) {
+    toast('הקוד אינו תואם — ודא שסרקת נכון ושהשעה במכשיר מדויקת');
+    totpConfirmCode.select();
+    return;
+  }
+
+  const { plainCodes, hashes } = await createBackupCodesSet(6);
+  saveTotpConfig({
+    enabled: true,
+    secret: pendingTotpSecret,
+    createdAt: new Date().toISOString(),
+    lastUsedStep: res.step,
+    backupHashes: hashes
+  });
+  pendingTotpSecret = null;
+  pendingTotpUri = '';
+  renderTotpSettings();
+  showBackupCodes(plainCodes);
+  toast('אימות דו-שלבי (MFA) הופעל בהצלחה!');
+}
+
+document.getElementById('confirmTotpSetupBtn').addEventListener('click', confirmTotpActivation);
+totpConfirmCode.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    confirmTotpActivation();
+  }
+});
+
+document.getElementById('regenBackupCodesBtn').addEventListener('click', async () => {
+  const cfg = getTotpConfig();
+  if (!cfg) return;
+  if (!confirm('פעולה זו תבטל את קודי הגיבוי הקודמים ותיצור 6 קודים חדשים. להמשיך?')) return;
+  const { plainCodes, hashes } = await createBackupCodesSet(6);
+  cfg.backupHashes = hashes;
+  saveTotpConfig(cfg);
+  renderTotpSettings();
+  showBackupCodes(plainCodes);
+  toast('נוצרו 6 קודי גיבוי חדשים');
+});
+
+document.getElementById('disableTotpBtn').addEventListener('click', () => {
+  if (!confirm('להשבית את האימות הדו-שלבי (קוד מתחלף)?')) return;
+  saveTotpConfig(null);
+  renderTotpSettings();
+  toast('האימות הדו-שלבי הושבת');
+});
+
+document.getElementById('copyBackupCodesBtn').addEventListener('click', () => {
+  const codes = totpBackupPanel.dataset.codes || '';
+  if (codes) copyToClipboard(codes, 'קודי הגיבוי הועתקו');
+});
+document.getElementById('hideBackupCodesBtn').addEventListener('click', () => {
+  totpBackupPanel.style.display = 'none';
+});
+
+// אירועי נעילה ואבטחה
+registerFirstBtn.addEventListener('click', registerFirstPasskey);
+firstDeviceNameInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    registerFirstPasskey();
+  }
+});
+loginPasskeyBtn.addEventListener('click', loginWithPasskey);
+verifyMfaBtn.addEventListener('click', verifyMfaAndUnlock);
+cancelMfaBtn.addEventListener('click', () => updateLockScreenUI());
+mfaCodeInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    verifyMfaAndUnlock();
+  }
+});
+logoutBtn.addEventListener('click', () => lockApp('הדף ננעל'));
+openSecurityBtn.addEventListener('click', openSecurityModal);
+document.getElementById('closeSecurityModal').addEventListener('click', closeSecurityModal);
+securityBackdrop.addEventListener('click', e => { if (e.target === securityBackdrop) closeSecurityModal(); });
+
+['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'].forEach(evt => {
+  window.addEventListener(evt, touchActivity, { passive: true });
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && isUnlocked()) {
+    const mins = getAutoLockMinutes();
+    if (mins > 0 && Date.now() - lastActivityAt >= mins * 60 * 1000) {
+      lockApp('האתר ננעל אוטומטית לאחר היעדרות');
+    }
+  }
+});
 
 // ===== שאר הפונקציות של האתר =====
 function saveLocal() {
@@ -304,7 +1624,8 @@ function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
 function open() {
@@ -355,7 +1676,12 @@ function updateClock() {
 document.getElementById('openModal').addEventListener('click', open);
 document.getElementById('closeModal').addEventListener('click', close);
 backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    close();
+    closeSecurityModal();
+  }
+});
 search.addEventListener('input', render);
 
 form.addEventListener('submit', e => {
@@ -383,10 +1709,7 @@ form.addEventListener('submit', e => {
 if (isUnlocked()) {
   grantAccess();
 } else {
-  // בודקים תמיכה
-  if (!window.PublicKeyCredential) {
-    statusMsg.textContent = 'הדפדפן לא תומך ב-Passkeys. נסה דפדפן מעודכן.';
-  }
+  updateLockScreenUI();
 }
 </script>
 </body>
